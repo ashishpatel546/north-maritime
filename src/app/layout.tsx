@@ -67,10 +67,10 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} min-h-screen flex flex-col bg-gray-50 overflow-x-hidden`}>
-        <Suspense fallback={<div className="h-16 w-full bg-[#0f1f4a]" />}>
+        <Suspense fallback={<div className="h-16 w-full bg-brand-950" />}>
           <NavbarWrapper />
         </Suspense>
-        <main className="flex-grow">{children}</main>
+        <main className="grow">{children}</main>
         <Footer />
       </body>
     </html>

@@ -60,7 +60,7 @@ export default async function ResourcesPage() {
                 </div>
 
                 <h3 className="text-xl font-black text-brand-950 mb-3">{resource.title}</h3>
-                <p className="text-gray-600 mb-6 flex-grow line-clamp-3 text-sm leading-relaxed">{resource.description}</p>
+                <p className="text-gray-600 mb-6 grow line-clamp-3 text-sm leading-relaxed">{resource.description}</p>
 
                 <div className="mt-auto space-y-3">
                   {resource.lastDate && (

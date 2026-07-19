@@ -20,6 +20,9 @@ export interface ContactSettings {
   whatsappPhone: string;
   email: string;
   address: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  youtubeUrl: string;
 }
 
 export interface Promoter {
@@ -49,6 +52,9 @@ const DEFAULT_CONTACT: ContactSettings = {
   whatsappPhone: '919711741487',
   email: 'info@northmaritime.in',
   address: 'New Delhi, India (Online sessions available pan-India)',
+  facebookUrl: '',
+  instagramUrl: '',
+  youtubeUrl: '',
 };
 
 // ── Cached fetchers ───────────────────────────────────────────────────────────

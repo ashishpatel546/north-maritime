@@ -8,6 +8,9 @@ interface ContactSettings {
   whatsappPhone: string;
   email: string;
   address: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  youtubeUrl: string;
 }
 
 const defaults: ContactSettings = {
@@ -15,6 +18,9 @@ const defaults: ContactSettings = {
   whatsappPhone: "919711741487",
   email: "info@northmaritime.in",
   address: "123 Maritime Avenue, New Delhi, India 110001",
+  facebookUrl: "",
+  instagramUrl: "",
+  youtubeUrl: "",
 };
 
 export default function ContactSettingsAdmin() {
@@ -57,6 +63,9 @@ export default function ContactSettingsAdmin() {
             { label: "Phone Number", key: "phone" as const, placeholder: "9711741487", help: "Shown on contact page and footer. Include country code if needed." },
             { label: "WhatsApp Number", key: "whatsappPhone" as const, placeholder: "919711741487", help: "Must include country code (e.g. 91 for India). Used in WhatsApp links and QR code." },
             { label: "Email Address", key: "email" as const, placeholder: "info@northmaritime.in", help: "Shown in footer and contact page." },
+            { label: "Facebook URL", key: "facebookUrl" as const, placeholder: "https://www.facebook.com/northmaritime", help: "Full URL to your Facebook page. Leave blank to hide the icon in the footer." },
+            { label: "Instagram URL", key: "instagramUrl" as const, placeholder: "https://www.instagram.com/northmaritime", help: "Full URL to your Instagram profile. Leave blank to hide the icon in the footer." },
+            { label: "YouTube URL", key: "youtubeUrl" as const, placeholder: "https://www.youtube.com/@northmaritime", help: "Full URL to your YouTube channel. Leave blank to hide the icon in the footer." },
           ].map(({ label, key, placeholder, help }) => (
             <div key={key}>
               <label className="block text-xs font-black text-gray-600 mb-1 uppercase tracking-wide">{label}</label>
