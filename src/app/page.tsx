@@ -1,8 +1,48 @@
 import { getActiveExamResources } from "@/lib/data";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, Award, Users, BookOpen, Compass, Navigation, Video, Globe, Laptop } from "lucide-react";
 import ResourceTicker from "@/components/home/ResourceTicker";
 import Reveal from "@/components/home/Reveal";
+
+const dreams = [
+  {
+    image: "/images/dreams/bridge.jpg",
+    alt: "Officer commanding a ship's navigation bridge",
+    title: "Command Your Own Ship",
+    desc: "From cadet to Captain — one day the bridge, and every decision on it, is yours.",
+  },
+  {
+    image: "/images/dreams/uniform.jpg",
+    alt: "Merchant Navy officer in formal white uniform",
+    title: "Wear the Uniform With Pride",
+    desc: "A uniform that earns respect in every port, in every country, every single time.",
+  },
+  {
+    image: "/images/dreams/sunset.png",
+    alt: "Cargo ship sailing into a golden sunset on the open ocean",
+    title: "Sail Into a Life of Adventure",
+    desc: "Sunsets over open water become your everyday view, not a once-a-year holiday.",
+  },
+  {
+    image: "/images/dreams/portcity.jpg",
+    alt: "Skyline of a major port city seen from the harbour",
+    title: "See the World, Port by Port",
+    desc: "Singapore this month, Rotterdam the next — your office changes the map every voyage.",
+  },
+  {
+    image: "/images/dreams/deck.jpg",
+    alt: "Sailor walking on the deck of a ship",
+    title: "Live the Life You Imagined",
+    desc: "Every day at sea writes another page of a story most people only dream about.",
+  },
+  {
+    image: "/images/dreams/aerial.jpg",
+    alt: "Aerial view of a ship crossing the open sea",
+    title: "Chart Your Own Course",
+    desc: "A career with no ceiling — command real decisions on waters that never stay the same.",
+  },
+];
 
 export default async function Home() {
   const examResources = await getActiveExamResources();
@@ -20,7 +60,9 @@ export default async function Home() {
         }}
       >
         <div className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(15,31,74,0.90) 0%, rgba(15,31,74,0.65) 100%)" }} />
+          style={{ background: "linear-gradient(135deg, rgba(15,31,74,0.64) 0%, rgba(15,31,74,0.44) 100%)" }} />
+        <div className="absolute inset-0"
+          style={{ background: "radial-gradient(ellipse 80% 65% at 50% 55%, rgba(8,16,42,0.64) 0%, rgba(8,16,42,0) 70%)" }} />
 
         <div className="relative z-10 container mx-auto px-6 md:px-12 py-24 text-center">
 
@@ -33,7 +75,7 @@ export default async function Home() {
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-200 mb-4 max-w-3xl mx-auto leading-relaxed font-light">
-            North Maritime is launching soon — India's next premier Merchant Navy preparation platform.
+            North Maritime is launching soon — India&apos;s next premier Merchant Navy preparation platform.
             Join our <strong className="text-yellow-300">free online seminars</strong> and get a head start on your IMU CET journey.
           </p>
 
@@ -64,6 +106,44 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ── DREAMS ───────────────────────────────────────── */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-6 md:px-12">
+          <Reveal className="text-center max-w-3xl mx-auto mb-16">
+            <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Picture Yourself Here</p>
+            <h2 className="text-4xl md:text-5xl font-black text-brand-950 mb-6">The Life You&apos;re Dreaming Of Is Real</h2>
+            <p className="text-gray-500 text-lg">
+              Every Captain, every Chief Engineer, every officer standing on a bridge somewhere in the world started exactly where you are now. Here&apos;s what&apos;s waiting for you.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+            {dreams.map((dream, i) => (
+              <Reveal
+                key={dream.title}
+                delay={i * 0.08}
+                className="relative aspect-[3/4] rounded-3xl overflow-hidden group shadow-lg"
+              >
+                <Image
+                  src={dream.image}
+                  alt={dream.alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/15 to-transparent" />
+                <div className="absolute inset-0 flex flex-col justify-end p-5">
+                  <h3 className="text-white font-black text-lg md:text-xl leading-tight mb-1 drop-shadow-lg">
+                    {dream.title}
+                  </h3>
+                  <p className="text-gray-200 text-sm leading-snug drop-shadow-lg">{dream.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── STATS ────────────────────────────────────────── */}
       <section style={{ background: "#0f1f4a" }} className="py-14">
         <div className="container mx-auto px-6 md:px-12">
@@ -86,7 +166,7 @@ export default async function Home() {
       {/* ── ABOUT SUMMARY ────────────────────────────────── */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid md:grid-cols-2 gap-16 items-start">
             <Reveal>
               <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Who We Are</p>
               <h2 className="text-4xl md:text-5xl font-black text-brand-950 mb-6 leading-tight">
@@ -117,20 +197,24 @@ export default async function Home() {
             </Reveal>
 
             <Reveal delay={0.15} className="grid grid-cols-2 gap-4">
-              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center shadow-sm" style={{ background: "#f0f4ff" }}>
+              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center shadow-md" style={{ background: "#dce6ff" }}>
                 <Laptop size={44} className="mb-4 text-brand-600" />
                 <h3 className="font-black text-lg text-brand-950 mb-2">Online Seminars</h3>
-                <p className="text-sm text-gray-500">Live interactive sessions from home.</p>
+                <p className="text-sm text-brand-800/70">Live interactive sessions from home.</p>
               </div>
-              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center mt-8 shadow-xl" style={{ background: "#0f1f4a" }}>
+              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center shadow-xl" style={{ background: "#0f1f4a" }}>
                 <Compass size={44} className="mb-4 text-yellow-400" />
                 <h3 className="font-black text-lg text-white mb-2">Guided Direction</h3>
                 <p className="text-sm text-gray-400">Step-by-step career roadmaps.</p>
               </div>
-              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center col-span-2 shadow-sm" style={{ background: "#fefce8" }}>
-                <Globe size={44} className="mb-4 text-yellow-500" />
-                <h3 className="font-black text-lg text-brand-950 mb-2">Global Opportunities</h3>
-                <p className="text-sm text-gray-500">Sponsorships from international shipping companies.</p>
+              <div className="rounded-3xl p-6 flex items-center gap-5 col-span-2 shadow-md" style={{ background: "#fbbf24" }}>
+                <div className="shrink-0 w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                  <Globe size={32} className="text-brand-950" />
+                </div>
+                <div>
+                  <h3 className="font-black text-lg text-brand-950 mb-1">Global Opportunities</h3>
+                  <p className="text-sm text-brand-950 leading-relaxed">Sail under globally reputed shipping companies, earn in foreign currency, and build a career recognized in every major port around the world.</p>
+                </div>
               </div>
             </Reveal>
           </div>
