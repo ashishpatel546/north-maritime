@@ -7,6 +7,7 @@ import {
   FileText,
   Users,
   Download,
+  FileDown,
   Settings,
   LogOut,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
 const links = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/resources", label: "Resources", icon: FileText },
+  { href: "/admin/downloads", label: "Downloads", icon: FileDown },
   { href: "/admin/promoters", label: "Promoters", icon: Users },
   { href: "/admin/contacts", label: "Enquiries", icon: Download },
   { href: "/admin/contact-settings", label: "Contact Settings", icon: Settings },

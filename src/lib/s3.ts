@@ -3,6 +3,7 @@ import {
   PutObjectCommand,
   GetObjectCommand,
   ListObjectsV2Command,
+  DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
@@ -26,6 +27,31 @@ export async function getUploadPresignedUrl(key: string, contentType: string) {
 export async function getPresignedGetUrl(key: string, expiresIn = 3600) {
   const command = new GetObjectCommand({ Bucket: BUCKET, Key: key });
   return getSignedUrl(s3Client, command, { expiresIn });
+}
+
+/**
+ * Presigned URL that forces a browser "Save As" download with the given
+ * filename, regardless of the file's mime type. Short-lived on purpose —
+ * it's generated fresh on every download click, not cached alongside the
+ * (long-lived cached) file listing.
+ */
+export async function getPresignedDownloadUrl(
+  key: string,
+  filename: string,
+  expiresIn = 120
+) {
+  const safeName = filename.replace(/"/g, "'");
+  const command = new GetObjectCommand({
+    Bucket: BUCKET,
+    Key: key,
+    ResponseContentDisposition: `attachment; filename="${safeName}"`,
+  });
+  return getSignedUrl(s3Client, command, { expiresIn });
+}
+
+/** Delete a single object from S3. Safe to call on a key that doesn't exist. */
+export async function deleteS3Object(key: string): Promise<void> {
+  await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET, Key: key }));
 }
 
 /** Fetch a JSON file from a private S3 bucket using the SDK */

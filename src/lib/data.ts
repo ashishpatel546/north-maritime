@@ -8,10 +8,12 @@
  *   'contact-settings'  →  admin/contact-settings route invalidates this
  *   'promoters'         →  admin/promoters route invalidates this
  *   'resources'         →  admin/resources route invalidates this
+ *   'downloads'         →  admin/downloads route invalidates this
  */
 
 import { cacheLife, cacheTag } from 'next/cache';
 import { getJsonFromS3, getPresignedGetUrl } from './s3';
+import { type DownloadFile, sortByUploadedAtDesc } from './downloads';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -118,4 +120,19 @@ export async function getActiveExamResources(): Promise<Resource[]> {
   return all.filter(
     (r) => r.type === 'EXAM' && (!r.lastDate || new Date(r.lastDate) >= today)
   );
+}
+
+/**
+ * Returns all downloadable study-material files, newest upload first.
+ * Cached until admin adds/edits/deletes a file (revalidateTag 'downloads').
+ * Search and pagination are applied on top of this cached list per-request
+ * (see /api/downloads) rather than being part of the cache key, so S3 is
+ * only hit once no matter how many distinct searches/pages are requested.
+ */
+export async function getDownloads(): Promise<DownloadFile[]> {
+  'use cache';
+  cacheLife('max');
+  cacheTag('downloads');
+  const list = (await getJsonFromS3<DownloadFile[]>('data/downloads.json')) ?? [];
+  return sortByUploadedAtDesc(list);
 }

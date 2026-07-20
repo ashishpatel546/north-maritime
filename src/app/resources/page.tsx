@@ -1,6 +1,7 @@
 import { getResources } from "@/lib/data";
 import { Calendar, ExternalLink, FileText, Info } from "lucide-react";
 import type { Metadata } from "next";
+import DownloadsSection from "@/components/resources/DownloadsSection";
 
 export type ResourceType = "EXAM" | "INFORMATION" | "OTHERS";
 
@@ -86,6 +87,8 @@ export default async function ResourcesPage() {
             </div>
           )}
         </div>
+
+        <DownloadsSection />
       </div>
     </div>
   );
