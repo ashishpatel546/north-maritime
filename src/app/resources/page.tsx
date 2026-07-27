@@ -2,6 +2,7 @@ import { getResources } from "@/lib/data";
 import { Calendar, ExternalLink, FileText, Info } from "lucide-react";
 import type { Metadata } from "next";
 import DownloadsSection from "@/components/resources/DownloadsSection";
+import Reveal from "@/components/home/Reveal";
 
 export type ResourceType = "EXAM" | "INFORMATION" | "OTHERS";
 
@@ -17,73 +18,90 @@ export default async function ResourcesPage() {
 
   const getTypeIcon = (type: ResourceType) => {
     switch (type) {
-      case "EXAM": return <FileText className="text-red-500" size={24} />;
-      case "INFORMATION": return <Info className="text-blue-500" size={24} />;
-      case "OTHERS": return <FileText className="text-gray-500" size={24} />;
+      case "EXAM": return <FileText className="text-brass-400" size={24} />;
+      case "INFORMATION": return <Info className="text-brand-300" size={24} />;
+      case "OTHERS": return <FileText className="text-mist-400" size={24} />;
     }
   };
 
   const getTypeStyle = (type: ResourceType) => {
     switch (type) {
-      case "EXAM": return "bg-red-50 text-red-600 border-red-200";
-      case "INFORMATION": return "bg-blue-50 text-blue-600 border-blue-200";
-      case "OTHERS": return "bg-gray-50 text-gray-600 border-gray-200";
+      case "EXAM": return "bg-brass-600/10 text-brass-600 border-brass-600/30";
+      case "INFORMATION": return "bg-brand-500/10 text-brand-600 border-brand-500/30";
+      case "OTHERS": return "bg-ink-950/5 text-mist-600 border-ink-950/15";
     }
   };
 
   return (
-    <div className="pt-24 pb-24 min-h-screen bg-gray-50">
-      <div className="container mx-auto px-6 md:px-12">
+    <div className="min-h-screen bg-paper">
 
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Study Material</p>
-          <h1 className="text-4xl md:text-5xl font-black text-brand-950 mb-6">Candidate Resources</h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            We are constantly adding curated resources to assist our candidates in their preparation journey.
-            Check back frequently for new mock exams, interview guides, and maritime updates.
-          </p>
+      {/* ── Page header ── */}
+      <section className="relative bg-ink-950 pt-36 pb-16 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 60% at 85% 110%, rgba(227,179,65,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative container mx-auto px-6 md:px-12">
+          <Reveal>
+            <p className="bearing text-brass-400 mb-4">Notices to Mariners</p>
+            <h1 className="nameplate font-bold text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-5">
+              Candidate resources
+            </h1>
+            <p className="text-lg text-white/70 leading-relaxed max-w-2xl">
+              Curated exam notifications, IMU CET updates, and preparation material.
+              Check back frequently — new mock exams, interview guides, and maritime
+              updates are added as they come in.
+            </p>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="container mx-auto px-6 md:px-12 py-20">
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {resources.length > 0 ? (
-            resources.map((resource) => (
-              <div
+            resources.map((resource, i) => (
+              <Reveal
                 key={resource.id}
-                className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group flex flex-col h-full"
+                delay={(i % 3) * 0.08}
+                className="bg-white p-7 rounded-2xl ring-1 ring-ink-950/8 shadow-sm hover:shadow-md transition-shadow group flex flex-col h-full"
               >
                 <div className="flex justify-between items-start mb-6">
-                  <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-13 h-13 bg-ink-950 rounded-xl flex items-center justify-center">
                     {getTypeIcon(resource.type)}
                   </div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${getTypeStyle(resource.type)}`}>
+                  <span className={`bearing px-3 py-1.5 rounded-full border ${getTypeStyle(resource.type)}`}>
                     {resource.type}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-black text-brand-950 mb-3">{resource.title}</h3>
-                <p className="text-gray-600 mb-6 grow line-clamp-3 text-sm leading-relaxed">{resource.description}</p>
+                <h3 className="font-bold text-ink-950 text-lg mb-3">{resource.title}</h3>
+                <p className="text-mist-600 mb-6 grow line-clamp-3 text-sm leading-relaxed">{resource.description}</p>
 
                 <div className="mt-auto space-y-3">
                   {resource.lastDate && (
-                    <div className="flex items-center gap-2 text-sm text-red-500 font-bold bg-red-50 px-3 py-2 rounded-lg">
+                    <div className="flex items-center gap-2 text-sm text-red-700 font-semibold bg-red-50 border border-red-100 px-3 py-2 rounded-lg">
                       <Calendar size={15} />
-                      <span>Last Date: {new Date(resource.lastDate).toLocaleDateString("en-IN")}</span>
+                      <span>Last date: {new Date(resource.lastDate).toLocaleDateString("en-IN")}</span>
                     </div>
                   )}
                   <a
                     href={resource.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-brand-950 hover:bg-brand-800 text-white transition-colors py-3 rounded-xl font-bold text-sm"
+                    className="flex items-center justify-center gap-2 w-full bg-ink-950 hover:bg-ink-800 text-white transition-colors py-3 rounded-full font-semibold text-sm"
                   >
-                    Access Resource <ExternalLink size={16} />
+                    Access Resource <ExternalLink size={15} />
                   </a>
                 </div>
-              </div>
+              </Reveal>
             ))
           ) : (
-            <div className="col-span-full text-center py-24 bg-white rounded-3xl border border-dashed border-gray-200">
-              <p className="text-gray-400 text-lg font-medium">Resources are being curated. Please check back soon!</p>
+            <div className="col-span-full text-center py-24 bg-white rounded-2xl ring-1 ring-ink-950/8 border border-dashed border-ink-950/15">
+              <p className="text-mist-600 text-lg font-medium">Resources are being curated. Please check back soon.</p>
             </div>
           )}
         </div>

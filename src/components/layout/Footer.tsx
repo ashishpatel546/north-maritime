@@ -30,14 +30,14 @@ export default async function Footer() {
   const settings = await getContactSettings();
 
   return (
-    <footer style={{ background: "#0a1535" }} className="text-gray-300">
+    <footer style={{ background: "#0b1832" }} className="text-gray-300">
       <div className="container mx-auto px-6 md:px-12 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
 
           {/* Brand */}
           <div className="space-y-4 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="bg-yellow-400 p-2 rounded-lg text-brand-950 group-hover:bg-yellow-300 transition-colors">
+              <div className="bg-brass-400 p-2 rounded-lg text-brand-950 group-hover:bg-brass-300 transition-colors">
                 <Anchor size={22} />
               </div>
               <span className="text-xl font-black tracking-tight text-white">North Maritime</span>
@@ -55,7 +55,7 @@ export default async function Footer() {
                   rel="noopener noreferrer"
                   aria-label={name}
                   title={name}
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white hover:bg-yellow-400 hover:text-brand-950 transition-colors"
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-white hover:bg-brass-400 hover:text-brand-950 transition-colors"
                   style={{ background: "rgba(255,255,255,0.08)" }}
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" width={16} height={16} aria-hidden="true">
@@ -68,7 +68,7 @@ export default async function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-black text-white mb-5 uppercase tracking-widest">Quick Links</h3>
+            <h3 className="bearing text-mist-400 mb-5">Quick Links</h3>
             <ul className="space-y-3 text-sm">
               {[
                 { label: "Home", href: "/" },
@@ -77,7 +77,7 @@ export default async function Footer() {
                 { label: "Contact", href: "/contact" },
               ].map(({ label, href }) => (
                 <li key={label}>
-                  <Link href={href} className="hover:text-yellow-400 transition-colors">{label}</Link>
+                  <Link href={href} className="hover:text-brass-400 transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -85,7 +85,7 @@ export default async function Footer() {
 
           {/* Programs */}
           <div>
-            <h3 className="text-sm font-black text-white mb-5 uppercase tracking-widest">Programs</h3>
+            <h3 className="bearing text-mist-400 mb-5">Programs</h3>
             <ul className="space-y-3 text-sm">
               {[
                 "IMU CET Preparation",
@@ -94,7 +94,7 @@ export default async function Footer() {
                 "Medical Pre-Screening",
               ].map((item) => (
                 <li key={item}>
-                  <Link href="/resources" className="hover:text-yellow-400 transition-colors">{item}</Link>
+                  <Link href="/resources" className="hover:text-brass-400 transition-colors">{item}</Link>
                 </li>
               ))}
             </ul>
@@ -102,20 +102,20 @@ export default async function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-black text-white mb-5 uppercase tracking-widest">Contact Us</h3>
+            <h3 className="bearing text-mist-400 mb-5">Contact Us</h3>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin className="text-yellow-400 mt-0.5 shrink-0" size={18} />
+                <MapPin className="text-brass-400 mt-0.5 shrink-0" size={18} />
                 <span>{settings.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="text-yellow-400 shrink-0" size={18} />
+                <Phone className="text-brass-400 shrink-0" size={18} />
                 <a href={`tel:+${settings.whatsappPhone}`} className="hover:text-white transition-colors">
                   {settings.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="text-yellow-400 shrink-0" size={18} />
+                <Mail className="text-brass-400 shrink-0" size={18} />
                 <a href={`mailto:${settings.email}`} className="hover:text-white transition-colors">{settings.email}</a>
               </li>
             </ul>

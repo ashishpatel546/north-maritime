@@ -3,6 +3,7 @@
 import { useState } from "react";
 import QRCode from "react-qr-code";
 import { Mail, Phone, MapPin, MessageCircle, Send, Loader2, CheckCircle2 } from "lucide-react";
+import Reveal from "@/components/home/Reveal";
 
 interface ContactSettings {
   phone: string;
@@ -10,6 +11,9 @@ interface ContactSettings {
   email: string;
   address: string;
 }
+
+const inputClasses =
+  "w-full px-4 py-3 rounded-lg ring-1 ring-ink-950/15 focus:ring-2 focus:ring-brass-600 outline-none transition-all text-sm bg-white";
 
 export default function ContactClient({ settings }: { settings: ContactSettings }) {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
@@ -53,117 +57,137 @@ export default function ContactClient({ settings }: { settings: ContactSettings 
   };
 
   return (
-    <div className="pt-24 pb-24 min-h-screen bg-gray-50">
-      <div className="container mx-auto px-6 md:px-12">
+    <div className="min-h-screen bg-paper">
 
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Reach Out</p>
-          <h1 className="text-4xl md:text-5xl font-black text-brand-950 mb-6">Get in Touch</h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            Have questions about IMU CET preparation or upcoming seminars?
-            Reach out to us instantly via WhatsApp or submit the form below.
-          </p>
+      {/* ── Page header ── */}
+      <section className="relative bg-ink-950 pt-36 pb-16 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 60% at 85% 110%, rgba(227,179,65,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative container mx-auto px-6 md:px-12">
+          <Reveal>
+            <p className="bearing text-brass-400 mb-4">Radio Room — All Channels Open</p>
+            <h1 className="nameplate font-bold text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-5">
+              Get in touch
+            </h1>
+            <p className="text-lg text-white/70 leading-relaxed max-w-2xl">
+              Have questions about IMU CET preparation or upcoming seminars?
+              Reach out instantly via WhatsApp or send us a message below.
+            </p>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <div className="container mx-auto px-6 md:px-12 py-20">
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl">
 
           {/* Contact Form */}
-          <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-gray-100">
+          <Reveal className="bg-white p-8 md:p-10 rounded-2xl ring-1 ring-ink-950/8 shadow-sm">
             {submitted ? (
               <div className="flex flex-col items-center justify-center h-full py-16 text-center">
-                <CheckCircle2 size={64} className="text-green-500 mb-4" />
-                <h2 className="text-2xl font-black text-brand-950 mb-3">Thank You!</h2>
-                <p className="text-gray-600">Your enquiry has been saved. We're opening WhatsApp so you can connect with us directly.</p>
+                <CheckCircle2 size={64} className="text-green-600 mb-4" />
+                <h2 className="nameplate font-bold text-ink-950 text-2xl mb-3">Message received</h2>
+                <p className="text-mist-600">
+                  Your enquiry has been saved. We&apos;re opening WhatsApp so you can connect with us directly.
+                </p>
               </div>
             ) : (
               <>
-                <h2 className="text-2xl font-black text-brand-950 mb-6">Send Us a Message</h2>
+                <p className="bearing text-brass-600 mb-2">Transmit</p>
+                <h2 className="nameplate font-bold text-ink-950 text-xl md:text-2xl mb-6">Send us a message</h2>
 
                 {error && (
-                  <div className="bg-red-50 text-red-600 p-3 rounded-xl text-sm mb-5 border border-red-100">{error}</div>
+                  <div role="alert" className="bg-red-50 text-red-700 p-3 rounded-lg text-sm mb-5 border border-red-100">
+                    {error}
+                  </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-black text-gray-600 mb-1.5 uppercase tracking-wide">Full Name *</label>
-                    <input type="text" id="name" name="name" required value={formData.name} onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all text-sm"
-                      placeholder="John Doe" />
+                    <label htmlFor="name" className="bearing block text-mist-600 mb-2">Full Name *</label>
+                    <input type="text" id="name" name="name" required autoComplete="name" value={formData.name}
+                      onChange={handleInputChange} className={inputClasses} placeholder="Your name" />
                   </div>
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="email" className="block text-xs font-black text-gray-600 mb-1.5 uppercase tracking-wide">Email *</label>
-                      <input type="email" id="email" name="email" required value={formData.email} onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all text-sm"
-                        placeholder="john@example.com" />
+                      <label htmlFor="email" className="bearing block text-mist-600 mb-2">Email *</label>
+                      <input type="email" id="email" name="email" required autoComplete="email" value={formData.email}
+                        onChange={handleInputChange} className={inputClasses} placeholder="you@example.com" />
                     </div>
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-black text-gray-600 mb-1.5 uppercase tracking-wide">Phone *</label>
-                      <input type="tel" id="phone" name="phone" required value={formData.phone} onChange={handleInputChange}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all text-sm"
-                        placeholder="+91 9876543210" />
+                      <label htmlFor="phone" className="bearing block text-mist-600 mb-2">Phone *</label>
+                      <input type="tel" id="phone" name="phone" required autoComplete="tel" value={formData.phone}
+                        onChange={handleInputChange} className={inputClasses} placeholder="+91 98765 43210" />
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="message" className="block text-xs font-black text-gray-600 mb-1.5 uppercase tracking-wide">Message *</label>
-                    <textarea id="message" name="message" required rows={4} value={formData.message} onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 outline-none transition-all resize-none text-sm"
+                    <label htmlFor="message" className="bearing block text-mist-600 mb-2">Message *</label>
+                    <textarea id="message" name="message" required rows={4} value={formData.message}
+                      onChange={handleInputChange} className={`${inputClasses} resize-none`}
                       placeholder="How can we help you?" />
                   </div>
                   <button type="submit" disabled={submitting}
-                    className="w-full bg-yellow-400 hover:bg-yellow-300 text-brand-950 font-black py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 uppercase tracking-wide">
+                    className="w-full bg-brass-400 hover:bg-brass-300 text-ink-950 font-bold py-4 rounded-full transition-all shadow-lg shadow-brass-400/20 flex items-center justify-center gap-2 disabled:opacity-60">
                     {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                     {submitting ? "Submitting..." : "Submit & Open WhatsApp"}
                   </button>
-                  <p className="text-xs text-gray-400 text-center">Your details are saved to our enquiry list and we'll reach out within 24 hours.</p>
+                  <p className="text-xs text-mist-400 text-center">
+                    Your details are saved to our enquiry list and we&apos;ll reach out within 24 hours.
+                  </p>
                 </form>
               </>
             )}
-          </div>
+          </Reveal>
 
           {/* Contact Info & QR */}
-          <div className="space-y-6">
-            <div className="p-8 md:p-10 rounded-3xl text-white shadow-xl" style={{ background: "#0f1f4a" }}>
-              <h2 className="text-2xl font-black mb-8">Contact Information</h2>
+          <div className="space-y-5">
+            <Reveal delay={0.1} className="p-8 md:p-10 rounded-2xl text-white shadow-sm bg-ink-950">
+              <p className="bearing text-brass-400 mb-2">Coordinates</p>
+              <h2 className="nameplate font-bold text-xl md:text-2xl mb-8">Contact information</h2>
               <ul className="space-y-6">
                 {[
-                  { icon: <MapPin className="text-yellow-400" size={22} />, label: "Our Location", value: settings.address },
-                  { icon: <Phone className="text-yellow-400" size={22} />, label: "Phone", value: settings.phone, href: `tel:+${settings.whatsappPhone}` },
-                  { icon: <Mail className="text-yellow-400" size={22} />, label: "Email", value: settings.email, href: `mailto:${settings.email}` },
+                  { icon: <MapPin className="text-brass-400" size={22} />, label: "Our Location", value: settings.address },
+                  { icon: <Phone className="text-brass-400" size={22} />, label: "Phone", value: settings.phone, href: `tel:+${settings.whatsappPhone}` },
+                  { icon: <Mail className="text-brass-400" size={22} />, label: "Email", value: settings.email, href: `mailto:${settings.email}` },
                 ].map(({ icon, label, value, href }) => (
                   <li key={label} className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(255,255,255,0.08)" }}>
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-white/8 ring-1 ring-white/10">
                       {icon}
                     </div>
                     <div>
-                      <p className="font-bold text-base mb-0.5">{label}</p>
+                      <p className="bearing text-mist-400 mb-1">{label}</p>
                       {href
-                        ? <a href={href} className="text-gray-300 hover:text-white transition-colors text-sm">{value}</a>
-                        : <p className="text-gray-300 text-sm">{value}</p>}
+                        ? <a href={href} className="text-white/85 hover:text-white transition-colors text-sm">{value}</a>
+                        : <p className="text-white/85 text-sm">{value}</p>}
                     </div>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
 
             {/* WhatsApp QR */}
-            <div className="bg-green-50 p-8 rounded-3xl border border-green-200 flex flex-col md:flex-row items-center gap-6 shadow-sm">
-              <div className="bg-white p-3 rounded-2xl shadow-md shrink-0">
-                <QRCode value={whatsappLink} size={130} fgColor="#16a34a" />
+            <Reveal delay={0.2} className="bg-white p-8 rounded-2xl ring-1 ring-ink-950/8 shadow-sm flex flex-col md:flex-row items-center gap-6">
+              <div className="bg-white p-3 rounded-xl ring-1 ring-ink-950/10 shrink-0">
+                <QRCode value={whatsappLink} size={130} fgColor="#081226" />
               </div>
               <div className="text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
-                  <MessageCircle className="text-green-600" size={26} />
-                  <h2 className="text-xl font-black text-green-900">Scan to Chat</h2>
+                  <MessageCircle className="text-green-600" size={24} />
+                  <h2 className="nameplate font-bold text-ink-950 text-lg">Scan to chat</h2>
                 </div>
-                <p className="text-green-700 text-sm mb-5">Scan the QR code to instantly start a WhatsApp conversation with our counselors.</p>
+                <p className="text-mist-600 text-sm mb-5">
+                  Scan the QR code to instantly start a WhatsApp conversation with our counselors.
+                </p>
                 <a href={whatsappLink} target="_blank" rel="noopener noreferrer"
-                  className="inline-block bg-green-600 hover:bg-green-500 text-white font-black py-2.5 px-7 rounded-full transition-all shadow-md text-sm uppercase tracking-wide">
+                  className="inline-block bg-green-600 hover:bg-green-500 text-white font-bold py-2.5 px-7 rounded-full transition-all shadow-md text-sm">
                   Open WhatsApp
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
