@@ -19,6 +19,27 @@
   --color-gold-400:  #fbbf24;
   --color-gold-500:  #f59e0b;
   --color-gold-600:  #d97706;
+
+  /* "Night Bridge" homepage tokens */
+  --color-ink-950:   #081226; /* near-black sea ink */
+  --color-ink-900:   #0b1832;
+  --color-ink-800:   #12234a; /* elevated dark surface */
+  --color-paper:     #f4f7fb; /* chart paper — cool blue-white */
+  --color-brass-300: #efce7c;
+  --color-brass-400: #e3b341; /* epaulette gold on dark */
+  --color-brass-600: #a16207; /* accessible gold on light */
+  --color-mist-600:  #46536e; /* slate-blue body text on light */
+  --color-mist-400:  #8b9ab8; /* muted text on dark */
+
+  --font-display: var(--font-archivo), "Archivo", "Inter", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
 }
 
 /* Base styles */
@@ -38,6 +59,37 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Ship-hull nameplate lettering: wide caps, engineered tracking */
+  .nameplate {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* Instrument-readout label: mono eyebrow used across sections */
+  .bearing {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.6875rem;
+  }
+
+  /* Slow drift-in on the hero photograph */
+  .ken-burns {
+    animation: ken-burns 24s ease-out both;
+  }
+
+  @keyframes ken-burns {
+    from { transform: scale(1.12); }
+    to   { transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ken-burns { animation: none; }
+    .animate-marquee { animation: none; }
   }
 
   .glass {

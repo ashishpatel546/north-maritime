@@ -23,7 +23,7 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <header
-      style={{ backgroundColor: "#0f1f4a" }}
+      style={{ backgroundColor: "#081226" }}
       className="fixed top-0 w-full z-50 shadow-lg"
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center py-3">
@@ -40,7 +40,7 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
           </div>
           <div className="flex flex-col leading-tight">
             <span className="text-white font-black text-lg tracking-wide">NORTH MARITIME</span>
-            <span className="text-yellow-400 text-xs font-semibold tracking-widest uppercase">Merchant Navy Academy</span>
+            <span className="text-brass-400 text-xs font-semibold tracking-widest uppercase">Merchant Navy Academy</span>
           </div>
         </Link>
 
@@ -52,13 +52,13 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
               href={link.href}
               className={`relative text-sm uppercase tracking-wider font-bold transition-colors pb-1 ${
                 isActive(link.href)
-                  ? "text-yellow-400"
-                  : "text-gray-300 hover:text-yellow-400"
+                  ? "text-brass-400"
+                  : "text-gray-300 hover:text-brass-400"
               }`}
             >
               {link.name}
               {isActive(link.href) && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-yellow-400 rounded-full" />
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-brass-400 rounded-full" />
               )}
             </Link>
           ))}
@@ -68,8 +68,8 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
               href="/admin"
               className={`flex items-center gap-1.5 text-sm uppercase tracking-wider font-bold transition-colors pb-1 ${
                 pathname.startsWith("/admin")
-                  ? "text-yellow-400"
-                  : "text-gray-300 hover:text-yellow-400"
+                  ? "text-brass-400"
+                  : "text-gray-300 hover:text-brass-400"
               }`}
             >
               <Shield size={14} /> Admin
@@ -78,7 +78,7 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
 
           <Link
             href="/contact"
-            className="ml-2 bg-yellow-400 hover:bg-yellow-300 text-brand-950 font-black text-sm px-5 py-2.5 rounded-full transition-all shadow-lg uppercase tracking-wide"
+            className="ml-2 bg-brass-400 hover:bg-brass-300 text-brand-950 font-black text-sm px-5 py-2.5 rounded-full transition-all shadow-lg uppercase tracking-wide"
           >
             Enroll Now
           </Link>
@@ -97,7 +97,7 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            style={{ backgroundColor: "#0a1535" }}
+            style={{ backgroundColor: "#0b1832" }}
             className="md:hidden border-t border-white/10"
           >
             <div className="flex flex-col px-6 py-4 gap-3">
@@ -107,7 +107,7 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`font-bold text-base py-2 border-b border-white/5 uppercase tracking-wide ${
-                    isActive(link.href) ? "text-yellow-400" : "text-gray-200"
+                    isActive(link.href) ? "text-brass-400" : "text-gray-200"
                   }`}
                 >
                   {link.name}
@@ -115,12 +115,12 @@ export default function Navbar({ isAdmin }: { isAdmin: boolean }) {
               ))}
               {isAdmin && (
                 <Link href="/admin" onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 font-bold text-base py-2 border-b border-white/5 text-yellow-300 uppercase">
+                  className="flex items-center gap-2 font-bold text-base py-2 border-b border-white/5 text-brass-300 uppercase">
                   <Shield size={14} /> Admin
                 </Link>
               )}
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 bg-yellow-400 text-brand-950 font-black text-sm px-5 py-3 rounded-full text-center uppercase">
+                className="mt-2 bg-brass-400 text-brand-950 font-black text-sm px-5 py-3 rounded-full text-center uppercase">
                 Enroll Now
               </Link>
             </div>

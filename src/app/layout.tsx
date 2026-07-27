@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarWrapper from "@/components/layout/NavbarWrapper";
 import Footer from "@/components/layout/Footer";
 import { Suspense } from "react";
 
 const inter = Inter({ subsets: ["latin"] });
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
+});
 
 const SITE_URL = "https://northmaritime.in";
 const SITE_NAME = "North Maritime";
@@ -65,7 +77,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
       <body className={`${inter.className} min-h-screen flex flex-col bg-gray-50 overflow-x-hidden`}>
         <Suspense fallback={<div className="h-16 w-full bg-brand-950" />}>
           <NavbarWrapper />

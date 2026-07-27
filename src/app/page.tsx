@@ -1,48 +1,95 @@
 import { getActiveExamResources } from "@/lib/data";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Award, Users, BookOpen, Compass, Navigation, Video, Globe, Laptop } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, Anchor, BookOpen, Video } from "lucide-react";
 import ResourceTicker from "@/components/home/ResourceTicker";
 import Reveal from "@/components/home/Reveal";
+import CoursePlot from "@/components/home/CoursePlot";
+import NumberTicker from "@/components/home/NumberTicker";
 
 const dreams = [
   {
     image: "/images/dreams/bridge.jpg",
     alt: "Officer commanding a ship's navigation bridge",
+    fig: "FIG. 01 — THE BRIDGE",
     title: "Command Your Own Ship",
     desc: "From cadet to Captain — one day the bridge, and every decision on it, is yours.",
+    span: "md:col-span-8",
+    height: "h-64 sm:h-80 md:h-[26rem]",
   },
   {
     image: "/images/dreams/uniform.jpg",
     alt: "Merchant Navy officer in formal white uniform",
-    title: "Wear the Uniform With Pride",
+    fig: "FIG. 02 — THE UNIFORM",
+    title: "Wear It With Pride",
     desc: "A uniform that earns respect in every port, in every country, every single time.",
+    span: "md:col-span-4",
+    height: "h-64 sm:h-80 md:h-[26rem]",
   },
   {
     image: "/images/dreams/sunset.png",
     alt: "Cargo ship sailing into a golden sunset on the open ocean",
-    title: "Sail Into a Life of Adventure",
+    fig: "FIG. 03 — THE HORIZON",
+    title: "Sail Into Adventure",
     desc: "Sunsets over open water become your everyday view, not a once-a-year holiday.",
+    span: "md:col-span-4",
+    height: "h-64 sm:h-80 md:h-[24rem]",
   },
   {
     image: "/images/dreams/portcity.jpg",
     alt: "Skyline of a major port city seen from the harbour",
+    fig: "FIG. 04 — THE PORTS",
     title: "See the World, Port by Port",
     desc: "Singapore this month, Rotterdam the next — your office changes the map every voyage.",
+    span: "md:col-span-8",
+    height: "h-64 sm:h-80 md:h-[24rem]",
   },
   {
     image: "/images/dreams/deck.jpg",
     alt: "Sailor walking on the deck of a ship",
+    fig: "FIG. 05 — THE DECK",
     title: "Live the Life You Imagined",
     desc: "Every day at sea writes another page of a story most people only dream about.",
+    span: "md:col-span-5",
+    height: "h-64 sm:h-80 md:h-[22rem]",
   },
   {
     image: "/images/dreams/aerial.jpg",
     alt: "Aerial view of a ship crossing the open sea",
+    fig: "FIG. 06 — THE OPEN SEA",
     title: "Chart Your Own Course",
-    desc: "A career with no ceiling — command real decisions on waters that never stay the same.",
+    desc: "A career with no ceiling — real decisions on waters that never stay the same.",
+    span: "md:col-span-7",
+    height: "h-64 sm:h-80 md:h-[22rem]",
   },
 ];
+
+const credentials = [
+  {
+    icon: Anchor,
+    index: "01",
+    title: "Ex-Captains & Chief Engineers",
+    desc: "Learn from officers with decades of real sea time — not career tutors reading from a manual.",
+  },
+  {
+    icon: BookOpen,
+    index: "02",
+    title: "Updated Study Material",
+    desc: "Content aligned with the current IMU CET syllabus and real sponsorship interview patterns.",
+  },
+  {
+    icon: Video,
+    index: "03",
+    title: "Live Online Sessions",
+    desc: "Interactive webinars, mock interviews and Q&A — join from anywhere in India.",
+  },
+];
+
+const chartGrid = {
+  backgroundImage:
+    "linear-gradient(rgba(8,18,38,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(8,18,38,0.05) 1px, transparent 1px)",
+  backgroundSize: "48px 48px",
+};
 
 export default async function Home() {
   const examResources = await getActiveExamResources();
@@ -51,92 +98,174 @@ export default async function Home() {
     <div className="flex flex-col">
 
       {/* ── HERO ─────────────────────────────────────────── */}
-      <section
-        className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden"
-        style={{
-          backgroundImage: "url('/images/hero.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(15,31,74,0.64) 0%, rgba(15,31,74,0.44) 100%)" }} />
-        <div className="absolute inset-0"
-          style={{ background: "radial-gradient(ellipse 80% 65% at 50% 55%, rgba(8,16,42,0.64) 0%, rgba(8,16,42,0) 70%)" }} />
+      <section className="relative min-h-screen flex items-center pt-16 overflow-hidden bg-ink-950">
+        <div className="absolute inset-0 overflow-hidden">
+          <Image
+            src="/images/hero.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover ken-burns"
+          />
+        </div>
+        {/* Left-weighted ink wash for legibility */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(8,18,38,0.92) 0%, rgba(8,18,38,0.72) 42%, rgba(8,18,38,0.28) 75%, rgba(8,18,38,0.45) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-48"
+          style={{ background: "linear-gradient(to top, rgba(8,18,38,0.9), transparent)" }}
+        />
 
-        <div className="relative z-10 container mx-auto px-6 md:px-12 py-24 text-center">
+        <div className="relative z-10 container mx-auto px-6 md:px-12 py-28 pb-36">
+          <div className="max-w-4xl">
+            <Reveal>
+              <p className="bearing text-brass-400 mb-6">
+                Merchant Navy Academy&ensp;·&ensp;India&ensp;·&ensp;28.61°N 77.20°E
+              </p>
+            </Reveal>
 
-          {/* EXAM Resources Ticker */}
-          <ResourceTicker resources={examResources} />
+            <Reveal delay={0.1}>
+              <h1 className="nameplate font-bold text-white text-[2rem] sm:text-5xl lg:text-6xl leading-[1.05] mb-8">
+                From Classroom
+                <br />
+                <span className="text-brass-400">to Command.</span>
+              </h1>
+            </Reveal>
 
-          <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6 text-white drop-shadow-xl">
-            Launch Your<br />
-            <span className="text-yellow-400">Merchant Navy Career</span>
-          </h1>
+            <Reveal delay={0.2}>
+              <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl leading-relaxed">
+                North Maritime is India&apos;s next Merchant Navy preparation platform — launching soon.
+                Join our <strong className="text-brass-300 font-semibold">free online seminars</strong> and
+                get a head start on IMU CET, sponsorship interviews, and life at sea.
+              </p>
+            </Reveal>
 
-          <p className="text-xl md:text-2xl text-gray-200 mb-4 max-w-3xl mx-auto leading-relaxed font-light">
-            North Maritime is launching soon — India&apos;s next premier Merchant Navy preparation platform.
-            Join our <strong className="text-yellow-300">free online seminars</strong> and get a head start on your IMU CET journey.
-          </p>
+            <Reveal delay={0.3}>
+              <div className="flex flex-wrap gap-2.5 mb-10">
+                {["Online Seminars", "IMU CET Prep", "Sponsorship Guidance", "Expert Mentorship"].map((t) => (
+                  <span
+                    key={t}
+                    className="bearing text-white/70 border border-white/20 rounded-full px-4 py-2"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-10 text-sm text-gray-300">
-            {["Online Seminars Starting Soon", "Expert Mentorship", "IMU CET Preparation", "Sponsorship Guidance"].map((t) => (
-              <span key={t} className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-400" /> {t}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact"
-              className="bg-yellow-400 hover:bg-yellow-300 text-brand-950 px-9 py-4 rounded-full font-black text-lg transition-all shadow-2xl hover:shadow-yellow-400/40 flex items-center justify-center gap-2 group">
-              Register Interest
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link href="/about"
-              className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-9 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center backdrop-blur-sm">
-              Know More
-            </Link>
+            <Reveal delay={0.4}>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center justify-center gap-2.5 bg-brass-400 hover:bg-brass-300 text-ink-950 px-9 py-4 rounded-full font-bold text-base transition-all shadow-xl shadow-brass-400/20 hover:shadow-brass-400/40"
+                >
+                  Register Interest
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center border border-white/30 hover:border-white/60 hover:bg-white/5 text-white px-9 py-4 rounded-full font-semibold text-base transition-all"
+                >
+                  Know More
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 text-xs">
-          <span className="uppercase tracking-widest text-xs">Scroll</span>
-          <div className="w-px h-10 bg-white/30 animate-pulse" />
+        {/* Live notices strip along the hero's waterline */}
+        <div className="absolute bottom-0 inset-x-0 z-20">
+          <ResourceTicker resources={examResources} />
         </div>
       </section>
 
-      {/* ── DREAMS ───────────────────────────────────────── */}
-      <section className="py-24 bg-white">
+      {/* ── PASSAGE PLAN (signature) ─────────────────────── */}
+      <section className="py-24 md:py-32 bg-paper" style={chartGrid}>
         <div className="container mx-auto px-6 md:px-12">
-          <Reveal className="text-center max-w-3xl mx-auto mb-16">
-            <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Picture Yourself Here</p>
-            <h2 className="text-4xl md:text-5xl font-black text-brand-950 mb-6">The Life You&apos;re Dreaming Of Is Real</h2>
-            <p className="text-gray-500 text-lg">
-              Every Captain, every Chief Engineer, every officer standing on a bridge somewhere in the world started exactly where you are now. Here&apos;s what&apos;s waiting for you.
+          <Reveal className="max-w-3xl mb-16 md:mb-20">
+            <p className="bearing text-brass-600 mb-4">Fix 01 — Passage Plan</p>
+            <h2 className="nameplate font-bold text-ink-950 text-3xl md:text-5xl leading-tight mb-5">
+              The voyage from
+              <br />
+              student to officer
+            </h2>
+            <p className="text-mist-600 text-lg leading-relaxed">
+              Every Captain sailing today once sat where you are. This is the course — and we
+              stand watch with you on the first two legs.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+          <CoursePlot />
+        </div>
+      </section>
+
+      {/* ── INSTRUMENT READOUT (stats) ───────────────────── */}
+      <section className="bg-ink-950 border-y border-brass-400/20 py-14">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 md:divide-x md:divide-white/10">
+            {[
+              { value: 500, suffix: "+", label: "Pre-Registrations" },
+              { value: 10, suffix: "+", label: "Officer Mentors" },
+              { value: 0, prefix: "₹", suffix: "", label: "Seminar Entry Fee" },
+              { value: 100, suffix: "%", label: "Dedicated Support" },
+            ].map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 0.08} className="text-center px-4">
+                <p className="font-mono text-4xl md:text-5xl font-semibold text-brass-400 mb-2 tabular-nums">
+                  {"prefix" in stat && stat.prefix}
+                  <NumberTicker value={stat.value} />
+                  {stat.suffix}
+                </p>
+                <p className="bearing text-mist-400">{stat.label}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── THE LIFE (dreams gallery) ────────────────────── */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="container mx-auto px-6 md:px-12">
+          <Reveal className="max-w-3xl mb-14">
+            <p className="bearing text-brass-600 mb-4">Fix 02 — The Life</p>
+            <h2 className="nameplate font-bold text-ink-950 text-3xl md:text-5xl leading-tight mb-5">
+              What you&apos;re really
+              <br />
+              signing up for
+            </h2>
+            <p className="text-mist-600 text-lg leading-relaxed">
+              Not a syllabus. A life. Here&apos;s what&apos;s waiting on the other side of the exam.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4">
             {dreams.map((dream, i) => (
               <Reveal
                 key={dream.title}
-                delay={i * 0.08}
-                className="relative aspect-4/3 sm:aspect-3/4 rounded-3xl overflow-hidden group shadow-lg"
+                delay={(i % 2) * 0.1}
+                className={`relative rounded-2xl overflow-hidden group ring-1 ring-ink-950/10 ${dream.span} ${dream.height}`}
               >
                 <Image
                   src={dream.image}
                   alt={dream.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 60vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 sm:via-black/15 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-5">
-                  <h3 className="text-white font-black text-base sm:text-lg md:text-xl leading-tight mb-1 drop-shadow-lg">
+                <div className="absolute inset-0 bg-linear-to-t from-ink-950/90 via-ink-950/25 to-transparent" />
+                <span className="bearing absolute top-4 left-4 text-brass-300 bg-ink-950/60 backdrop-blur-sm border border-white/15 rounded-full px-3.5 py-1.5">
+                  {dream.fig}
+                </span>
+                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                  <h3 className="nameplate text-white font-bold text-lg md:text-xl leading-tight mb-1.5">
                     {dream.title}
                   </h3>
-                  <p className="text-gray-200 text-xs sm:text-sm leading-snug drop-shadow-lg">{dream.desc}</p>
+                  <p className="text-white/75 text-sm leading-snug max-w-md">{dream.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -144,141 +273,105 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── STATS ────────────────────────────────────────── */}
-      <section style={{ background: "#0f1f4a" }} className="py-14">
+      {/* ── THE CREW (about + credentials) ───────────────── */}
+      <section className="py-24 md:py-32 bg-paper">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { number: "500+", label: "Pre-Registrations" },
-              { number: "10+", label: "Expert Mentors" },
-              { number: "Free", label: "Online Seminars" },
-              { number: "100%", label: "Dedicated Support" },
-            ].map((stat, i) => (
-              <Reveal key={i} delay={i * 0.1}>
-                <h3 className="text-4xl md:text-5xl font-black text-yellow-400 mb-1">{stat.number}</h3>
-                <p className="text-gray-400 font-medium uppercase tracking-wider text-xs">{stat.label}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── ABOUT SUMMARY ────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="grid md:grid-cols-2 gap-16 items-start">
+          <div className="grid md:grid-cols-2 gap-14 md:gap-20 items-start">
             <Reveal>
-              <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Who We Are</p>
-              <h2 className="text-4xl md:text-5xl font-black text-brand-950 mb-6 leading-tight">
-                Preparing You for<br />Life at Sea
+              <p className="bearing text-brass-600 mb-4">Fix 03 — The Crew</p>
+              <h2 className="nameplate font-bold text-ink-950 text-3xl md:text-5xl leading-tight mb-6">
+                Taught by officers,
+                <br />
+                not tutors
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-5 text-lg">
-                North Maritime is a new-age Merchant Navy preparation academy, currently conducting <strong>online seminars and mentorship sessions</strong> as we build towards our full coaching launch.
+              <p className="text-mist-600 leading-relaxed mb-5 text-lg">
+                North Maritime is a new-age Merchant Navy preparation academy, currently running{" "}
+                <strong className="text-ink-950 font-semibold">online seminars and mentorship sessions</strong>{" "}
+                as we build towards our full coaching launch.
               </p>
-              <p className="text-gray-600 leading-relaxed mb-8">
-                Our team of experienced Ex-Captains and Chief Engineers guide aspirants through every step — from IMU CET preparation to company sponsorship interviews — completely online.
+              <p className="text-mist-600 leading-relaxed mb-8">
+                Our team of experienced Ex-Captains and Chief Engineers guides aspirants through
+                every step — from IMU CET preparation to company sponsorship interviews — completely online.
               </p>
-              <ul className="space-y-3 mb-10">
+              <ul className="space-y-3.5 mb-10">
                 {[
-                  "Pre-Screening Medicals by DG Approved Doctors",
-                  "Company Sponsorship Interview Preparation",
-                  "IMU CET Target Batches with Updated Curriculum",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-gray-700 font-medium">
-                    <CheckCircle2 className="text-yellow-500 shrink-0" size={22} />
+                  "Pre-screening medicals by DG-approved doctors",
+                  "Company sponsorship interview preparation",
+                  "IMU CET target batches with updated curriculum",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-ink-950/85 font-medium">
+                    <CheckCircle2 className="text-brass-600 shrink-0" size={20} />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link href="/about"
-                className="inline-flex items-center gap-2 bg-brand-950 hover:bg-brand-800 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-lg group">
-                Our Story <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-2.5 bg-ink-950 hover:bg-ink-800 text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-lg"
+              >
+                Our Story
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </Reveal>
 
-            <Reveal delay={0.15} className="grid grid-cols-2 gap-4">
-              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center shadow-md" style={{ background: "#dce6ff" }}>
-                <Laptop size={44} className="mb-4 text-brand-600" />
-                <h3 className="font-black text-lg text-brand-950 mb-2">Online Seminars</h3>
-                <p className="text-sm text-brand-800/70">Live interactive sessions from home.</p>
-              </div>
-              <div className="rounded-3xl p-8 flex flex-col items-center text-center aspect-square justify-center shadow-xl" style={{ background: "#0f1f4a" }}>
-                <Compass size={44} className="mb-4 text-yellow-400" />
-                <h3 className="font-black text-lg text-white mb-2">Guided Direction</h3>
-                <p className="text-sm text-gray-400">Step-by-step career roadmaps.</p>
-              </div>
-              <div className="rounded-3xl p-6 flex items-center gap-5 col-span-2 shadow-md" style={{ background: "#fbbf24" }}>
-                <div className="shrink-0 w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm">
-                  <Globe size={32} className="text-brand-950" />
-                </div>
-                <div>
-                  <h3 className="font-black text-lg text-brand-950 mb-1">Global Opportunities</h3>
-                  <p className="text-sm text-brand-950 leading-relaxed">Sail under globally reputed shipping companies, earn in foreign currency, and build a career recognized in every major port around the world.</p>
-                </div>
-              </div>
-            </Reveal>
+            <div className="space-y-4 md:pt-14">
+              {credentials.map((cred, i) => (
+                <Reveal
+                  key={cred.index}
+                  delay={0.1 + i * 0.1}
+                  className="flex gap-5 bg-white rounded-2xl ring-1 ring-ink-950/8 p-6 md:p-7 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                >
+                  <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-xl bg-ink-950 text-brass-400">
+                    <cred.icon size={26} />
+                  </div>
+                  <div>
+                    <p className="bearing text-brass-600 mb-1">{cred.index}</p>
+                    <h3 className="font-bold text-ink-950 text-lg mb-1.5">{cred.title}</h3>
+                    <p className="text-mist-600 text-sm leading-relaxed">{cred.desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── WHY CHOOSE US ────────────────────────────────── */}
-      <section style={{ background: "#f8fafc" }} className="py-24">
-        <div className="container mx-auto px-6 md:px-12">
-          <Reveal className="text-center max-w-3xl mx-auto mb-16">
-            <p className="text-yellow-500 font-black uppercase tracking-widest text-sm mb-3">Our Strengths</p>
-            <h2 className="text-4xl md:text-5xl font-black text-brand-950 mb-6">Why Choose North Maritime?</h2>
-            <p className="text-gray-500 text-lg">
-              Our proven methodology and experienced faculty make us a trusted name in maritime education.
-            </p>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { icon: <Award size={32} className="text-yellow-500" />, bg: "#0f1f4a", title: "Expert Mentorship", desc: "Learn from Ex-Captains and Chief Engineers with decades of real-world sailing experience." },
-              { icon: <BookOpen size={32} className="text-brand-500" />, bg: "#fff", title: "Comprehensive Material", desc: "Updated study content aligned with IMU CET syllabus and sponsorship interview patterns." },
-              { icon: <Video size={32} className="text-yellow-500" />, bg: "#0f1f4a", title: "Live Online Sessions", desc: "Interactive webinars, mock interviews and Q&A sessions from anywhere in India." },
-            ].map((feature, i) => (
-              <Reveal
-                key={i}
-                delay={i * 0.1}
-                style={{ background: feature.bg }}
-                className="p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
-              >
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
-                  style={{ background: feature.bg === "#fff" ? "#f0f4ff" : "rgba(255,255,255,0.1)" }}>
-                  {feature.icon}
-                </div>
-                <h3 className={`text-xl font-black mb-3 ${feature.bg === "#fff" ? "text-brand-950" : "text-white"}`}>
-                  {feature.title}
-                </h3>
-                <p className={`leading-relaxed ${feature.bg === "#fff" ? "text-gray-600" : "text-gray-300"}`}>
-                  {feature.desc}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ───────────────────────────────────────────── */}
-      <section style={{ background: "linear-gradient(135deg, #0f1f4a 0%, #1d4ed8 100%)" }} className="py-20 text-center">
-        <div className="container mx-auto px-6 md:px-12">
+      {/* ── ALL HANDS (final CTA) ────────────────────────── */}
+      <section className="relative bg-ink-950 py-24 md:py-32 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 55% at 50% 110%, rgba(227,179,65,0.14), transparent 70%)",
+          }}
+        />
+        <div className="relative container mx-auto px-6 md:px-12 text-center">
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-              Your Maritime Career Awaits
+            <p className="bearing text-brass-400 mb-6">Fix 04 — All Hands</p>
+            <h2 className="nameplate font-bold text-white text-4xl md:text-6xl leading-[1.02] mb-6">
+              Your watch
+              <br />
+              begins soon
             </h2>
-            <p className="text-xl text-blue-200 mb-10 max-w-2xl mx-auto">
-              Register your interest now. Get notified when our online seminars go live and when full coaching begins.
+            <p className="text-lg md:text-xl text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed">
+              Register your interest now. Get notified the moment our online seminars go live
+              and full coaching begins.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:+919711741487"
-                className="bg-yellow-400 hover:bg-yellow-300 text-brand-950 px-10 py-4 rounded-full font-black text-lg transition-all shadow-2xl hover:shadow-yellow-400/40">
-                📞 Call: 9711741487
-              </a>
-              <Link href="/contact"
-                className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-10 py-4 rounded-full font-bold text-lg transition-all backdrop-blur-sm">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-2.5 bg-brass-400 hover:bg-brass-300 text-ink-950 px-10 py-4 rounded-full font-bold text-lg transition-all shadow-xl shadow-brass-400/20 hover:shadow-brass-400/40"
+              >
                 Register Interest
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </Link>
+              <a
+                href="tel:+919711741487"
+                className="inline-flex items-center justify-center gap-2.5 border border-white/30 hover:border-white/60 hover:bg-white/5 text-white px-10 py-4 rounded-full font-semibold text-lg transition-all"
+              >
+                <Phone size={19} />
+                Call 97117 41487
+              </a>
             </div>
           </Reveal>
         </div>

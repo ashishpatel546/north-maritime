@@ -7,61 +7,46 @@ interface ExamResource {
   lastDate?: string;
 }
 
-export default function ResourceTicker({ resources }: { resources: ExamResource[] }) {
-  if (!resources.length) {
-    return (
-      <div className="flex justify-center mb-8">
-        <span
-          className="inline-flex items-center gap-2 py-2 px-5 mx-2 rounded-full text-xs md:text-sm font-bold tracking-wider border border-yellow-400/60 text-yellow-300"
-          style={{ background: "rgba(251,191,36,0.12)", backdropFilter: "blur(8px)" }}
-        >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          ADMISSION OPEN — IMU CET 2027
-        </span>
-      </div>
-    );
-  }
+const FALLBACK: ExamResource[] = [
+  { id: "notice-imucet", title: "Admission open — IMU CET 2027", type: "notice" },
+  { id: "notice-seminar", title: "Free online seminars starting soon", type: "notice" },
+  { id: "notice-mentor", title: "Mentorship by Ex-Captains & Chief Engineers", type: "notice" },
+];
 
-  // Duplicate enough copies so the track always overflows the (now narrower) band,
-  // keeping the -50% loop seamless even with very few resources.
-  const copies = Math.max(2, Math.ceil(8 / resources.length / 2) * 2);
-  const items = Array.from({ length: copies }, () => resources).flat();
+export default function ResourceTicker({ resources }: { resources: ExamResource[] }) {
+  const source = resources.length ? resources : FALLBACK;
+
+  // Duplicate the set an even number of times so the -50% marquee loop is seamless.
+  const copies = Math.max(2, Math.ceil(12 / source.length / 2) * 2);
+  const items = Array.from({ length: copies }, () => source).flat();
 
   return (
-    <div className="mb-8 flex justify-center px-2">
-      <div className="relative overflow-hidden w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl rounded-full border border-yellow-400/30 py-2"
-        style={{ background: "rgba(251,191,36,0.08)", backdropFilter: "blur(8px)" }}>
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 h-full w-8 md:w-12 z-10"
-          style={{ background: "linear-gradient(to right, rgba(15,31,74,0.9), transparent)" }} />
-        <div className="absolute right-0 top-0 h-full w-8 md:w-12 z-10"
-          style={{ background: "linear-gradient(to left, rgba(15,31,74,0.9), transparent)" }} />
+    <div className="relative overflow-hidden border-y border-brass-400/25 bg-ink-950/85 backdrop-blur-sm py-3">
+      {/* Fade edges */}
+      <div
+        className="pointer-events-none absolute left-0 top-0 h-full w-16 md:w-28 z-10"
+        style={{ background: "linear-gradient(to right, rgba(8,18,38,0.95), transparent)" }}
+      />
+      <div
+        className="pointer-events-none absolute right-0 top-0 h-full w-16 md:w-28 z-10"
+        style={{ background: "linear-gradient(to left, rgba(8,18,38,0.95), transparent)" }}
+      />
 
-        <div
-          className="flex whitespace-nowrap"
-          style={{
-            animation: "ticker-scroll 25s linear infinite",
-          }}
-        >
-          {items.map((r, i) => (
-            <span key={`${r.id}-${i}`} className="inline-flex items-center gap-2 px-4 md:px-6 text-xs md:text-sm font-bold text-yellow-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse" />
-              {r.title}
-              {r.lastDate && (
-                <span className="text-yellow-400/60 font-normal text-[10px] md:text-xs">
-                  · Last Date: {new Date(r.lastDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
-                </span>
-              )}
-            </span>
-          ))}
-        </div>
-
-        <style jsx>{`
-          @keyframes ticker-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-        `}</style>
+      <div className="flex w-max animate-marquee whitespace-nowrap">
+        {items.map((r, i) => (
+          <span
+            key={`${r.id}-${i}`}
+            className="bearing inline-flex items-center gap-3 px-8 text-brass-300"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-brass-400 animate-pulse" aria-hidden="true" />
+            {r.title}
+            {r.lastDate && (
+              <span className="text-brass-400/60 normal-case tracking-normal">
+                · Last date {new Date(r.lastDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+              </span>
+            )}
+          </span>
+        ))}
       </div>
     </div>
   );
